@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jupyter Notebook — generated with runcell</title>
+    <meta name="description" content="Exported with runcell — convert .ipynb notebooks to HTML or PDF anytime at runcell.dev." />
+    <meta name="generator" content="runcell" />
+    <style>
+        :root {
+            --jp-code-font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+            --jp-content-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            --jp-cell-prompt-width: 64px;
+            --jp-input-prompt-color: #307fc1;
+            --jp-output-prompt-color: #bf5b3d;
+            --jp-cell-input-bg: #f7f7f7;
+            --jp-layout-color0: #ffffff;
+            --jp-layout-color1: #f7f7f7;
+            --jp-border-color1: #e0e0e0;
+            --jp-content-font-color0: #000000;
+            --jp-content-font-color1: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--jp-content-font-family);
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--jp-content-font-color0);
+            background-color: var(--jp-layout-color0);
+            margin: 0;
+            padding: 0;
+        }
+
+        .notebook-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Cell structure */
+        .cell {
+            display: flex;
+            flex-direction: row;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .cell-prompt {
+            min-width: var(--jp-cell-prompt-width);
+            width: var(--jp-cell-prompt-width);
+            font-family: var(--jp-code-font-family);
+            font-size: 12px;
+            padding: 10px 8px 10px 0;
+            text-align: right;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .cell-content {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        /* Input prompt styling - Jupyter blue */
+        .input-prompt {
+            color: var(--jp-input-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Output prompt styling - Jupyter red/orange */
+        .output-prompt {
+            color: var(--jp-output-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Code cell input area */
+        .input-area {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            overflow-x: auto;
+        }
+
+        .input-area pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Output area */
+        .output-area {
+            margin-top: 0;
+        }
+
+        .output-wrapper {
+            display: flex;
+            flex-direction: row;
+            margin-top: 4px;
+        }
+
+        .output-content {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 0;
+        }
+
+        .output-content pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Stream output (stdout/stderr) */
+        .output-stream {
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .output-stderr {
+            background-color: #fdd;
+            padding: 8px 12px;
+            border-radius: 2px;
+        }
+
+        /* Execute result / display data */
+        .output-result {
+            padding: 4px 0;
+        }
+
+        .output-result pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+        }
+
+        /* Image output */
+        .output-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* HTML output (DataFrames, etc.) */
+        .output-html {
+            overflow-x: auto;
+        }
+
+        .output-html table {
+            border-collapse: collapse;
+            font-size: 13px;
+            font-family: var(--jp-content-font-family);
+        }
+
+        .output-html table th,
+        .output-html table td {
+            border: 1px solid #ddd;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        .output-html table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .output-html table tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        /* Error output */
+        .output-error {
+            background-color: #fff0f0;
+            padding: 8px 12px;
+            border-radius: 2px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Markdown cell styling */
+        .markdown-cell {
+            padding: 10px 0;
+        }
+
+        .markdown-cell h1 {
+            font-size: 2em;
+            font-weight: 600;
+            margin: 0.67em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin: 0.83em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h3 {
+            font-size: 1.25em;
+            font-weight: 600;
+            margin: 1em 0;
+        }
+
+        .markdown-cell h4 {
+            font-size: 1em;
+            font-weight: 600;
+            margin: 1.33em 0;
+        }
+
+        .markdown-cell h5 {
+            font-size: 0.875em;
+            font-weight: 600;
+            margin: 1.67em 0;
+        }
+
+        .markdown-cell h6 {
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 2.33em 0;
+            color: #6a737d;
+        }
+
+        .markdown-cell p {
+            margin: 0 0 16px 0;
+            line-height: 1.6;
+        }
+
+        .markdown-cell code {
+            font-family: var(--jp-code-font-family);
+            font-size: 85%;
+            background-color: rgba(27, 31, 35, 0.05);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+        }
+
+        .markdown-cell pre {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 3px;
+            padding: 16px;
+            overflow-x: auto;
+            font-size: 85%;
+            line-height: 1.45;
+        }
+
+        .markdown-cell pre code {
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            font-size: 100%;
+        }
+
+        .markdown-cell blockquote {
+            margin: 0 0 16px 0;
+            padding: 0 1em;
+            color: #6a737d;
+            border-left: 4px solid #dfe2e5;
+        }
+
+        .markdown-cell ul,
+        .markdown-cell ol {
+            margin: 0 0 16px 0;
+            padding-left: 2em;
+        }
+
+        .markdown-cell li {
+            margin: 0.25em 0;
+        }
+
+        .markdown-cell a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .markdown-cell a:hover {
+            text-decoration: underline;
+        }
+
+        .markdown-cell hr {
+            border: 0;
+            border-top: 1px solid var(--jp-border-color1);
+            margin: 24px 0;
+        }
+
+        .markdown-cell img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .markdown-cell table {
+            border-collapse: collapse;
+            margin: 0 0 16px 0;
+        }
+
+        .markdown-cell table th,
+        .markdown-cell table td {
+            border: 1px solid #dfe2e5;
+            padding: 6px 13px;
+        }
+
+        .markdown-cell table th {
+            font-weight: 600;
+            background-color: #f6f8fa;
+        }
+
+        .markdown-cell table tr:nth-child(2n) {
+            background-color: #f6f8fa;
+        }
+
+        /* Raw cell styling */
+        .raw-cell {
+            background-color: var(--jp-layout-color1);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Empty prompt placeholder */
+        .prompt-empty {
+            color: transparent;
+        }
+
+        .export-footer {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--jp-border-color1);
+            color: #555;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .export-footer a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .export-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="notebook-container">
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1 style="font-size:36px; color:black;">A More Sustainable School. Student Survey analysis. </h1><br><h2 style="font-size:30px; color:blue;">Presented by: Alvina, Ariella, and Faith</h2><br><h3 style="font-size:20px; color:black;">How environmentally friendly are student’s habits regarding recycling, using reusable water bottles, and transportation at school? <br></h3><br><h4 style="font-size:20px; color:black;">Hypothesis: If more than 50% of students regularly recycle, use reusable water bottles and choose environmentally friendly modes of transportation, including walking, biking, and carpooling, the school’s sustainability levels will drastically improve because these habits reduce waste, conserve resources, and lower pollution. <br></h4><br><h5 style="font-size:18px; color:black;">This survey is a student sustainablility used to assess the habits of students within our school. This survey is meant to allow us to discover areas of improvement and come up with a solution to make our school more environmentally sound and sustainable. The data was collected anonymously as we went to classes and got students to answer the multiple choice google form.<br></h5><br><h6 style="font-size:22px; color:black;">How data was organized: </h6><br>    <br><h7 style="font-size:22px; color:black;">The data was collected onto a google form which was then exported onto a google sheet. From there, the columns were labelled so they would be easy to process using code. The google sheet was uploaded into Jupyter Notebook for the data to be processed. We used the command df=pd.read_csv("A more sustainable school Student Survey Responses - Form Responses 1.csv")<br>import os<br>print(os.listdir()) in order to bring in the file onto Jupyter notebook. From there we used df.head(60) and set it up so that we can see all the results of the students organized into a chart with rows and columns directly onto Jupyter notebook. We also used commands involving x and y axis in order to visualize our data into bar graphs. Overall, our data was organized into various graphs and charts using python coding.<br></h7></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [9]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>#SETUP:
+import pandas as pd
+import plotly.express as px</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [10]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>#INPUT: Uploas google sheet as csv so it can be used to graph within the Jupyter Notebook.
+df=pd.read_csv("A more sustainable school Student Survey Responses - Form Responses 1.csv")
+import os
+print(os.listdir())</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">['Student Sustainability project', 'A more sustainable school Student Survey Responses - Form Responses 1.csv', '.local', '.config', 'getting-started.ipynb', '.jupyter', 'R', '.ipynb_checkpoints', '.npm', 'lessons', '.ipython', 'Test', '.cache', 'Hoop-Data-DYouville.ipynb', 'Student Sustainability.ipynb']
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [11]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>#INPUT Survey responses/results before analyzing
+df.head(60)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt">Out[11]:</div>
+                        <div class="output-content">
+                            <div class="output-html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Timestamp</th>
+      <th>Score</th>
+      <th>Code name (cannot include your actual name)</th>
+      <th>importance_school_sustainability</th>
+      <th>most_used_sustainable_habit</th>
+      <th>area_for_improvement</th>
+      <th>sustainaibility_importance_opinion</th>
+      <th>type_of_waterbottle</th>
+      <th>method_dispose_waste</th>
+      <th>recycling_in_how_many_classes</th>
+      <th>How do you normally get to and from school?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>12/4/2026 8:43:11</td>
+      <td>0 / 80</td>
+      <td>J</td>
+      <td>1</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Reducing waste</td>
+      <td>2</td>
+      <td>Recyclable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>12/4/2026 8:43:29</td>
+      <td>0 / 80</td>
+      <td>Jb</td>
+      <td>2</td>
+      <td>Recycling</td>
+      <td>Water conservation</td>
+      <td>4</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>12/4/2026 8:43:45</td>
+      <td>0 / 80</td>
+      <td>Nomu</td>
+      <td>1</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Reducing waste</td>
+      <td>2</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in four</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>12/4/2026 8:45:56</td>
+      <td>0 / 80</td>
+      <td>Circuitry</td>
+      <td>1</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Energy conservation</td>
+      <td>3</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in three</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>12/4/2026 8:46:08</td>
+      <td>0 / 80</td>
+      <td>Snapcircut</td>
+      <td>3</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Reducing waste</td>
+      <td>3</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in four</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>12/4/2026 8:50:36</td>
+      <td>0 / 80</td>
+      <td>Ankur</td>
+      <td>1</td>
+      <td>Walking, biking or public transit</td>
+      <td>Energy conservation</td>
+      <td>3</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in four</td>
+      <td>Public transportation</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>12/4/2026 8:52:14</td>
+      <td>0 / 80</td>
+      <td>Plush</td>
+      <td>3</td>
+      <td>Recycling</td>
+      <td>Energy conservation</td>
+      <td>3</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in one</td>
+      <td>Walk</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>12/4/2026 8:53:15</td>
+      <td>0 / 80</td>
+      <td>2538</td>
+      <td>3</td>
+      <td>Recycling</td>
+      <td>Water conservation</td>
+      <td>3</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>Walk</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>12/4/2026 8:53:22</td>
+      <td>0 / 80</td>
+      <td>pinky pie</td>
+      <td>1</td>
+      <td>Recycling</td>
+      <td>Reducing waste</td>
+      <td>2</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in two</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>12/4/2026 8:53:55</td>
+      <td>0 / 80</td>
+      <td>yah</td>
+      <td>5</td>
+      <td>Walking, biking or public transit</td>
+      <td>Recycling</td>
+      <td>4</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in three</td>
+      <td>School bus</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>12/4/2026 8:56:34</td>
+      <td>0 / 80</td>
+      <td>da boss</td>
+      <td>3</td>
+      <td>Walking, biking or public transit</td>
+      <td>Recycling</td>
+      <td>4</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in three</td>
+      <td>Public transportation</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>12/4/2026 8:57:01</td>
+      <td>0 / 80</td>
+      <td>Me</td>
+      <td>1</td>
+      <td>Walking, biking or public transit</td>
+      <td>Reducing waste</td>
+      <td>1</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>School bus</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>12/4/2026 8:57:13</td>
+      <td>0 / 80</td>
+      <td>Cookie</td>
+      <td>1</td>
+      <td>Recycling</td>
+      <td>Reducing waste</td>
+      <td>1</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in three</td>
+      <td>Walk</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>12/4/2026 8:57:23</td>
+      <td>0 / 80</td>
+      <td>Purple</td>
+      <td>2</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Reducing waste</td>
+      <td>2</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>12/4/2026 8:57:28</td>
+      <td>0 / 80</td>
+      <td>Pink</td>
+      <td>2</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Water conservation</td>
+      <td>2</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in four</td>
+      <td>School bus</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>12/4/2026 8:58:38</td>
+      <td>0 / 80</td>
+      <td>67</td>
+      <td>3</td>
+      <td>Conserving energy</td>
+      <td>Recycling</td>
+      <td>3</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>12/4/2026 8:58:41</td>
+      <td>0 / 80</td>
+      <td>Hogmany</td>
+      <td>2</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Reducing waste</td>
+      <td>3</td>
+      <td>NaN</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in four</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>12/4/2026 9:00:21</td>
+      <td>0 / 80</td>
+      <td>Ben</td>
+      <td>3</td>
+      <td>NaN</td>
+      <td>Reducing waste</td>
+      <td>3</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in four</td>
+      <td>Walk</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>12/4/2026 9:00:31</td>
+      <td>0 / 80</td>
+      <td>Sir David "Plymouth"</td>
+      <td>5</td>
+      <td>NaN</td>
+      <td>Reducing waste</td>
+      <td>5</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in two</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>12/4/2026 9:02:09</td>
+      <td>0 / 80</td>
+      <td></td>
+      <td>3</td>
+      <td>Recycling</td>
+      <td>Reducing waste</td>
+      <td>3</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>School bus</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>12/4/2026 9:02:12</td>
+      <td>0 / 80</td>
+      <td>L</td>
+      <td>1</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Recycling</td>
+      <td>1</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>Walk</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>12/4/2026 9:02:14</td>
+      <td>0 / 80</td>
+      <td>Skylar</td>
+      <td>4</td>
+      <td>Walking, biking or public transit</td>
+      <td>Reducing waste</td>
+      <td>3</td>
+      <td>Recyclable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in one</td>
+      <td>Walk</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>12/4/2026 9:03:18</td>
+      <td>0 / 80</td>
+      <td>353780280</td>
+      <td>1</td>
+      <td>Walking, biking or public transit</td>
+      <td>Recycling</td>
+      <td>4</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in three</td>
+      <td>Public transportation</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>12/4/2026 9:06:33</td>
+      <td>0 / 80</td>
+      <td>Nr9</td>
+      <td>5</td>
+      <td>Recycling</td>
+      <td>Reducing waste</td>
+      <td>1</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>Walk</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>12/4/2026 9:06:35</td>
+      <td>0 / 80</td>
+      <td>Ash</td>
+      <td>4</td>
+      <td>Recycling</td>
+      <td>Reducing waste</td>
+      <td>4</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>School bus</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>12/4/2026 9:06:50</td>
+      <td>0 / 80</td>
+      <td>The goat</td>
+      <td>2</td>
+      <td>Walking, biking or public transit</td>
+      <td>Water conservation</td>
+      <td>2</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in three</td>
+      <td>Walk</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>12/4/2026 9:06:55</td>
+      <td>0 / 80</td>
+      <td>Idkwhattowritehere</td>
+      <td>2</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Reducing waste</td>
+      <td>2</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in one</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>12/4/2026 9:07:07</td>
+      <td>0 / 80</td>
+      <td>lollipop</td>
+      <td>3</td>
+      <td>Recycling</td>
+      <td>Energy conservation</td>
+      <td>2</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in three</td>
+      <td>Walk</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>12/4/2026 9:07:11</td>
+      <td>0 / 80</td>
+      <td>ev</td>
+      <td>2</td>
+      <td>Walking, biking or public transit</td>
+      <td>Reducing waste</td>
+      <td>2</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in four</td>
+      <td>Walk</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>12/4/2026 9:08:04</td>
+      <td>0 / 80</td>
+      <td>?</td>
+      <td>1</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Reducing waste</td>
+      <td>2</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in three</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>12/4/2026 9:10:06</td>
+      <td>0 / 80</td>
+      <td>Shadow</td>
+      <td>1</td>
+      <td>Recycling</td>
+      <td>Recycling</td>
+      <td>3</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>12/4/2026 9:11:45</td>
+      <td>0 / 80</td>
+      <td>.</td>
+      <td>1</td>
+      <td>Walking, biking or public transit</td>
+      <td>Recycling</td>
+      <td>1</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>32</th>
+      <td>12/4/2026 9:14:29</td>
+      <td>0 / 80</td>
+      <td>L.A</td>
+      <td>1</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Recycling</td>
+      <td>3</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in three</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>12/4/2026 9:19:53</td>
+      <td>0 / 80</td>
+      <td>DS06</td>
+      <td>4</td>
+      <td>Recycling</td>
+      <td>Energy conservation</td>
+      <td>3</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in four</td>
+      <td>School bus</td>
+    </tr>
+    <tr>
+      <th>34</th>
+      <td>12/4/2026 9:20:15</td>
+      <td>0 / 80</td>
+      <td>PD09</td>
+      <td>5</td>
+      <td>Recycling</td>
+      <td>Energy conservation</td>
+      <td>3</td>
+      <td>Reusable</td>
+      <td>Only garbage</td>
+      <td>I have a bin in four</td>
+      <td>Walk</td>
+    </tr>
+    <tr>
+      <th>35</th>
+      <td>12/4/2026 9:20:53</td>
+      <td>0 / 80</td>
+      <td>Devajith</td>
+      <td>5</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Energy conservation</td>
+      <td>2</td>
+      <td>Reusable</td>
+      <td>Only garbage</td>
+      <td>I have a bin in two</td>
+      <td>Public transportation</td>
+    </tr>
+    <tr>
+      <th>36</th>
+      <td>12/4/2026 9:37:28</td>
+      <td>0 / 80</td>
+      <td>Ooooooooooiamagreatsingerooooo</td>
+      <td>5</td>
+      <td>Recycling</td>
+      <td>Energy conservation</td>
+      <td>5</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in one</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>37</th>
+      <td>12/4/2026 9:44:36</td>
+      <td>0 / 80</td>
+      <td>Mcdonald’s (ifykyk)</td>
+      <td>1</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Reducing waste</td>
+      <td>2</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in two</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>38</th>
+      <td>12/4/2026 9:45:57</td>
+      <td>0 / 80</td>
+      <td>SMS</td>
+      <td>4</td>
+      <td>Walking, biking or public transit</td>
+      <td>Reducing waste</td>
+      <td>3</td>
+      <td>Recyclable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>39</th>
+      <td>12/4/2026 9:56:00</td>
+      <td>0 / 80</td>
+      <td>Lin_wick12393</td>
+      <td>1</td>
+      <td>Walking, biking or public transit</td>
+      <td>Reducing waste</td>
+      <td>1</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in one</td>
+      <td>Public transportation</td>
+    </tr>
+    <tr>
+      <th>40</th>
+      <td>12/4/2026 10:00:54</td>
+      <td>0 / 80</td>
+      <td>C0828M</td>
+      <td>3</td>
+      <td>Walking, biking or public transit</td>
+      <td>Energy conservation</td>
+      <td>2</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>School bus</td>
+    </tr>
+    <tr>
+      <th>41</th>
+      <td>12/4/2026 10:25:01</td>
+      <td>0 / 80</td>
+      <td>Rikah</td>
+      <td>1</td>
+      <td>Conserving energy</td>
+      <td>Water conservation</td>
+      <td>1</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in two</td>
+      <td>Public transportation</td>
+    </tr>
+    <tr>
+      <th>42</th>
+      <td>12/4/2026 10:43:01</td>
+      <td>0 / 80</td>
+      <td>No</td>
+      <td>3</td>
+      <td>Walking, biking or public transit</td>
+      <td>Recycling</td>
+      <td>3</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in three</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>43</th>
+      <td>12/4/2026 12:24:22</td>
+      <td>0 / 80</td>
+      <td>Water Juice</td>
+      <td>1</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Reducing waste</td>
+      <td>2</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in one</td>
+      <td>Walk</td>
+    </tr>
+    <tr>
+      <th>44</th>
+      <td>12/4/2026 12:31:15</td>
+      <td>0 / 80</td>
+      <td>C.$.U</td>
+      <td>1</td>
+      <td>Conserving energy</td>
+      <td>Recycling</td>
+      <td>2</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in three</td>
+      <td>Public transportation</td>
+    </tr>
+    <tr>
+      <th>45</th>
+      <td>12/4/2026 12:32:09</td>
+      <td>0 / 80</td>
+      <td>eminem</td>
+      <td>5</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Recycling</td>
+      <td>5</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>46</th>
+      <td>12/4/2026 12:36:14</td>
+      <td>0 / 80</td>
+      <td>Princess</td>
+      <td>5</td>
+      <td>Recycling</td>
+      <td>Reducing waste</td>
+      <td>3</td>
+      <td>Recyclable</td>
+      <td>Only garbage</td>
+      <td>I have a bin in one</td>
+      <td>Walk</td>
+    </tr>
+    <tr>
+      <th>47</th>
+      <td>12/4/2026 12:37:11</td>
+      <td>0 / 80</td>
+      <td>Eepeep</td>
+      <td>3</td>
+      <td>Recycling</td>
+      <td>Energy conservation</td>
+      <td>4</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>Public transportation</td>
+    </tr>
+    <tr>
+      <th>48</th>
+      <td>12/4/2026 12:37:30</td>
+      <td>0 / 80</td>
+      <td>Fern</td>
+      <td>4</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Reducing waste</td>
+      <td>4</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in three</td>
+      <td>Public transportation</td>
+    </tr>
+    <tr>
+      <th>49</th>
+      <td>12/4/2026 12:37:46</td>
+      <td>0 / 80</td>
+      <td>Manni</td>
+      <td>1</td>
+      <td>Conserving energy</td>
+      <td>Reducing waste</td>
+      <td>1</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in two</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>50</th>
+      <td>12/4/2026 12:38:07</td>
+      <td>0 / 80</td>
+      <td>tish</td>
+      <td>2</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Water conservation</td>
+      <td>1</td>
+      <td>Reusable</td>
+      <td>Only garbage</td>
+      <td>I have a bin in two</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>51</th>
+      <td>12/4/2026 12:39:29</td>
+      <td>0 / 80</td>
+      <td>RQ</td>
+      <td>1</td>
+      <td>Recycling</td>
+      <td>Recycling</td>
+      <td>1</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in two</td>
+      <td>School bus</td>
+    </tr>
+    <tr>
+      <th>52</th>
+      <td>12/4/2026 12:42:35</td>
+      <td>0 / 80</td>
+      <td>Cool  kid</td>
+      <td>1</td>
+      <td>NaN</td>
+      <td>Water conservation</td>
+      <td>1</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in two</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>53</th>
+      <td>12/4/2026 12:43:27</td>
+      <td>0 / 80</td>
+      <td>AP13</td>
+      <td>2</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Energy conservation</td>
+      <td>1</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>54</th>
+      <td>12/4/2026 12:44:14</td>
+      <td>0 / 80</td>
+      <td>354261063</td>
+      <td>2</td>
+      <td>Walking, biking or public transit</td>
+      <td>Reducing waste</td>
+      <td>3</td>
+      <td>Recyclable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in four</td>
+      <td>Walk</td>
+    </tr>
+    <tr>
+      <th>55</th>
+      <td>12/4/2026 13:58:03</td>
+      <td>0 / 80</td>
+      <td>Wolf Emoji</td>
+      <td>1</td>
+      <td>Recycling</td>
+      <td>Reducing waste</td>
+      <td>1</td>
+      <td>Recyclable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>Walk</td>
+    </tr>
+    <tr>
+      <th>56</th>
+      <td>12/4/2026 13:58:42</td>
+      <td>0 / 80</td>
+      <td>sunnies_4_bunnies</td>
+      <td>5</td>
+      <td>Conserving energy</td>
+      <td>Energy conservation</td>
+      <td>3</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in four</td>
+      <td>Car/truck</td>
+    </tr>
+    <tr>
+      <th>57</th>
+      <td>12/4/2026 15:45:22</td>
+      <td>0 / 80</td>
+      <td>Watermelon</td>
+      <td>1</td>
+      <td>Recycling</td>
+      <td>Energy conservation</td>
+      <td>1</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>School bus</td>
+    </tr>
+    <tr>
+      <th>58</th>
+      <td>12/4/2026 17:46:55</td>
+      <td>0 / 80</td>
+      <td>Lolaloala</td>
+      <td>2</td>
+      <td>Reusable bags/containers/bottles</td>
+      <td>Energy conservation</td>
+      <td>3</td>
+      <td>Reusable</td>
+      <td>Garbage recycling and compost</td>
+      <td>I have a bin in four</td>
+      <td>School bus</td>
+    </tr>
+    <tr>
+      <th>59</th>
+      <td>12/4/2026 22:49:39</td>
+      <td>0 / 80</td>
+      <td>Rose</td>
+      <td>1</td>
+      <td>Recycling</td>
+      <td>Water conservation</td>
+      <td>2</td>
+      <td>Reusable</td>
+      <td>Garbage and recycling</td>
+      <td>I have a bin in four</td>
+      <td>School bus</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">#INPUT Survey responses/results before analyzing<br>print(df.columns.tolist())</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [12]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>print("Total responses:", len(df))</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Total responses: 60
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [13]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>#PROCESS: import the information on the student survey answers.
+waterbottle_type_counts=df["type_of_waterbottle"].value_counts()
+print(waterbottle_type_counts)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">type_of_waterbottle
+Reusable      53
+Recyclable     6
+Name: count, dtype: int64
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h6 style="font-size:28px; color:black;">Findings</h6><br><br></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [14]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>#PROCESS: Bring in responses to the queestion about waterbottles and use the number of answers versus the options, to create the x and y of the graoh, labelling the x, y, and the title of the graph from the google sheet.
+df=pd.read_csv("A more sustainable school Student Survey Responses - Form Responses 1.csv")
+col="type_of_waterbottle"
+counts=df[col].value_counts(dropna=True).reset_index()
+fig=px.bar(
+    counts,
+    x="count",
+    y="type_of_waterbottle",
+orientation="h",
+title="Types of waterbottles used by students",
+    text="count",
+    color="type_of_waterbottle",
+    labels={
+        "type_of_waterbottle":"Water Bottle Type Used", 
+"count":"Number of students"
+}
+
+)
+
+fig.show()
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html"><div>                            <div id="cdbbacec-7178-400f-a27e-212d827a39d2" class="plotly-graph-div" style="height:525px; width:100%;"></div>            <script type="text/javascript">                require(["plotly"], function(Plotly) {                    window.PLOTLYENV=window.PLOTLYENV || {};                                    if (document.getElementById("cdbbacec-7178-400f-a27e-212d827a39d2")) {                    Plotly.newPlot(                        "cdbbacec-7178-400f-a27e-212d827a39d2",                        [{"alignmentgroup":"True","hovertemplate":"Water Bottle Type Used=%{y}\u003cbr\u003eNumber of students=%{text}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Reusable","marker":{"color":"#636efa","pattern":{"shape":""}},"name":"Reusable","offsetgroup":"Reusable","orientation":"h","showlegend":true,"text":[53.0],"textposition":"auto","x":[53],"xaxis":"x","y":["Reusable"],"yaxis":"y","type":"bar"},{"alignmentgroup":"True","hovertemplate":"Water Bottle Type Used=%{y}\u003cbr\u003eNumber of students=%{text}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Recyclable","marker":{"color":"#EF553B","pattern":{"shape":""}},"name":"Recyclable","offsetgroup":"Recyclable","orientation":"h","showlegend":true,"text":[6.0],"textposition":"auto","x":[6],"xaxis":"x","y":["Recyclable"],"yaxis":"y","type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmapgl":[{"type":"heatmapgl","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Number of students"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Water Bottle Type Used"},"categoryorder":"array","categoryarray":["Recyclable","Reusable"]},"legend":{"title":{"text":"Water Bottle Type Used"},"tracegroupgap":0},"title":{"text":"Types of waterbottles used by students"},"barmode":"relative"},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('cdbbacec-7178-400f-a27e-212d827a39d2');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };                });            </script>        </div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h3>Interpretation of results</h3><br>#### The survey results demonstrate that reusable water bottle usage is already a common sustainable practice among students, with 89.8% reporting that they bring reusable bottles to school, exceeding our hypothesis's 50% threshold. Suggesting that students are already demonstrating environmentally responsible habits regarding water bottle usage. However, the remaining 10.2% indicates an opportunity to further reduce single use bottled water. <br><br>#### The results reveal a significant difference between reusable and recyclable water bottle usage. Nearly nine out of ten students bring reusable bottles, demonstrating that  this sustainable  habit is already widely practised. This suggests that future sustainability initiatives could focus on maintaining these positive habits while encouraging additional participation. </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h3>Mathematical calculations</h3><br>#### Percentages <br>Percentages <br><br>Formula: <br><br>Percentage = (Number of student divided by Total responses) x 100<br><br>Reusable water bottles: <br><br>(53/59) x 100 ≈ 89.8%<br><br>Recyclable water bottles:<br><br>(6/59) x 100 ≈ 10.2%<br><br><br>Mode - represents the most frequently selected response<br><br>Mode: Reusable water bottles (53 students). <br><br>This indicates that reusable water bottles are the most common type brought to school.<br><br></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [15]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>#PROCESS: Creating a pie chartby importing the survey answers to the question on transportation methods mainly used by students. This code calculates how many times each answer apperas, and uses another line of code to calculate the percentage of the pie that answer would take up. 
+col="How do you normally get to and from school?"
+counts=df[col].value_counts()
+print(counts)
+percentages=df[col].value_counts(normalize=True)*100
+print(percentages.round(1))
+fig=px.pie(
+    names=counts.index,
+    values=counts.values,
+title="How students travel to and from school.")
+fig.show()</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">How do you normally get to and from school?
+Car/truck                25
+Walk                     15
+School bus               11
+Public transportation     9
+Name: count, dtype: int64
+How do you normally get to and from school?
+Car/truck                41.7
+Walk                     25.0
+School bus               18.3
+Public transportation    15.0
+Name: proportion, dtype: float64
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-html"><div>                            <div id="0469bb5e-02cc-4894-bbd0-1c3f9d86fb1c" class="plotly-graph-div" style="height:525px; width:100%;"></div>            <script type="text/javascript">                require(["plotly"], function(Plotly) {                    window.PLOTLYENV=window.PLOTLYENV || {};                                    if (document.getElementById("0469bb5e-02cc-4894-bbd0-1c3f9d86fb1c")) {                    Plotly.newPlot(                        "0469bb5e-02cc-4894-bbd0-1c3f9d86fb1c",                        [{"domain":{"x":[0.0,1.0],"y":[0.0,1.0]},"hovertemplate":"label=%{label}\u003cbr\u003evalue=%{value}\u003cextra\u003e\u003c\u002fextra\u003e","labels":["Car\u002ftruck","Walk","School bus","Public transportation"],"legendgroup":"","name":"","showlegend":true,"values":[25,15,11,9],"type":"pie"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmapgl":[{"type":"heatmapgl","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"legend":{"tracegroupgap":0},"title":{"text":"How students travel to and from school."}},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('0469bb5e-02cc-4894-bbd0-1c3f9d86fb1c');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };                });            </script>        </div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h3>Interpretation of results</h3><br>#### The survey results demonstrate that travelling by truck or car is the most common transportation method, representing 41.7% of students. Meanwhile, 25% walk, 18.3% take the school bus and 15% use public transportation. <br><br>#### ⭐ Although cars are the most common individual transportation method, 58.3% of students use walking, public transit and school buses. Thus suggest that students already use transportation methods that can reduce reliance on individual car travel. <br><br>#### However, no students reported cycling, or using electric scooters suggesting opportunities to investigate whether accessibility, distance, or safety influence these transportation choices.<br><br>#### Patterns and Trends <br><br>#### There are three important trends: <br><br>#### Travel by car or truck is the most common individual transportation method, accounting for about 41,7% of responses<br>#### Walking is the second most common transportation method, resulting in 25% of responses<br>#### Cycling and electric scooter usage are absent among the surveyed students <br><br>#### These findings suggest that although students participate in sustainable transportation practices, there may be opportunities to encourage alternatives to individual car travel. <br><br><br><br><h3>Mathematical Calculations</h3><br>#### Percentages <br><br>#### Formula: <br>#### Percentage = (Number of student divided by Total responses) x 100<br><br>#### Car/Truck: <br>#### (25/60) x 100 ≈ 41.7%<br><br>#### Public Transportation:<br>#### (9/60) x 100 = 15%<br><br>#### School bus:<br>#### (11/60) x 100 ≈ 18.3%<br>#### Walking:<br>#### (15/60) x 100 = 25%<br><br>#### Mode - represents the most frequently selected response<br><br>#### Mode: car/ truck (25 students)<br><br>#### This indicates that travelling by car or truck is the most common individual transportation method <br></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [16]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>#PROCESS: Import results on methods of waste disposal. Assigns the labels along with the number of students that answered each choice on the survey.
+import matplotlib.pyplot as plt
+
+# Data
+methods = [
+    "Garbage",
+    "Garbage and recycling",
+    "Garbage, recycling and compost"
+]
+
+students = [4, 22, 34]
+
+# Bar colours: Assign the colours for each answer in the survey question.
+colors = ["#FFD6D6", "#B99AF5", "#C2CCFF"]
+
+# Create graph
+plt.figure(figsize=(7, 6))
+
+plt.bar(methods, students, color=colors, width=0.85)
+
+# PROCESS: Assigns the graphs titles and labels
+plt.title("Waste Disposal Methods Among Students")
+plt.ylabel("Number of Students")
+
+# Y-axis
+
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt">Out[16]:</div>
+                        <div class="output-content">
+                            <div class="output-result"><pre>Text(0, 0.5, 'Number of Students')</pre></div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <img class="output-image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAnAAAAIOCAYAAAA4OzASAAAAOXRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjcuMywgaHR0cHM6Ly9tYXRwbG90bGliLm9yZy/OQEPoAAAACXBIWXMAAA9hAAAPYQGoP6dpAABRyUlEQVR4nO3deVhV5f7+8XszbWYUVAZFcB5SNDNnRXIoLU9pp8mTYlZWamVWDmWJHYu0NK2O2uDYpGXmtyxRyyFzSk3SDGdNO0oWDuCECs/vj37s4xZQtgGbZe/Xde2r1rOetdZnDRtv1oTNGGMEAAAAy/BwdwEAAABwDQEOAADAYghwAAAAFkOAAwAAsBgCHAAAgMUQ4AAAACyGAAcAAGAxBDgAAACLIcABAABYDAEOpWbu3Lmy2WyaM2dOvnGNGjWSzWbTokWL8o2rUaOGmjRpUqy1nDp1SklJSVq+fHmxzleSYmNjZbPZZLPZ5OHhoZCQENWrV0+9e/fW4sWLC5zGZrMpKSmp2Gtxp/bt26t9+/ZF6mez2VS9enUV9Idhvv32W8f2nDFjhst1HDx4UElJSUpNTc03rk+fPgoMDHR5nleiJPbx66+/LpvNpgYNGhTrfMu6devWqXv37qpatarsdrvCw8PVsmVLPfnkk079Jk2adEXHTFEU9fj+K1avXq2kpCQdO3asRJcDayLAodTk/UO9bNkyp/YjR45oy5YtCggIyDfu119/1Z49e5SQkFCstZw6dUqjRo0qkQAnSa1bt9aaNWu0evVqffrppxo4cKD27t2rG2+8Uf/85z917tw5p/5r1qzRAw88UCK1WEFQUJD27t2rpUuX5hs3bdo0BQcHX/G8Dx48qFGjRhUY4Kxu2rRpkqStW7dq3bp1bq6mdHz55Zdq1aqVMjMzNXbsWC1evFgTJ05U69at8/1yWJIBrjSsXr1ao0aNIsChQAQ4lJoKFSqoQYMG+ULTihUr5OXlpfvvvz9fgMsbLu4AV9LKlSunFi1aqEWLFurYsaMGDBiglStXauTIkfr00081YsQIp/4tWrRQlSpV3FSt+1WtWlUtWrRwBJI8WVlZ+uSTT3TXXXe5qbKya8OGDfrxxx918803S5KmTp3q5opKx9ixY1WtWjUtWrRId999t+Lj43X33Xfr1Vdf1f79+91dHlBqCHAoVQkJCdq+fbsOHTrkaFu+fLmuv/56de3aVRs3blRWVpbTOE9PT7Vt21aSNGrUKDVv3lyhoaEKDg5WkyZNNHXq1HyX3pYuXar27dsrLCxMfn5+qlq1qm6//XadOnVK+/btU8WKFR3zy7s816dPH8f0O3fuVM+ePVWpUiXZ7XbVq1dP//nPf/7y+iclJemaa67Rm2++qTNnzjjaL768durUKT311FOqVq2afH19FRoaqqZNm+qjjz5y9Mm7/Ld161Z16NBBAQEBqlixogYOHKhTp045LffMmTMaPny4qlWrJh8fH1WuXFkDBgzI95v9pbZbnqLuA1f17dtX8+bNc6pp9uzZkqS77767wGkut5/yji1Juu+++xz7+uJLmbt27VLXrl0VGBio6OhoPfnkk8rOznbqc+TIEfXv31+VK1eWj4+PqlevrmeffTZfv8zMTD344IMKCwtTYGCgbrrpJu3YsSNf7b///rv69eun6Oho2e12VaxYUa1bt9bXX39dpO2VF9hefvlltWrVSrNnz8633/ft2yebzaZXXnlFY8aMUWxsrPz8/NS+fXvt2LFD586d07BhwxQVFaWQkBB1795dhw8fdppHbm6uxo4dq7p168put6tSpUrq3bu3fv31V6d+7du3V4MGDbR+/Xq1bdtW/v7+ql69ul5++WXl5uY69d26das6d+4sf39/VaxYUQMGDNCXX34pm8122bPiGRkZqlChgry8vPKN8/D43z9psbGx2rp1q1asWOHY77GxsZKkGTNmyGazad++fU7TL1++PF8NxhiNHTtWMTEx8vX1VZMmTbRw4cICa8vMzHR8b/O+Z4MGDdLJkyed+tlsNg0cOFDvvfee6tWrJ39/fzVq1EgLFixw9ElKStLTTz8tSapWrZpjHfJqK8p3FVc5A5Sizz77zEgyH374oaOtYcOGZvjw4SYrK8t4eXmZL7/80jGuWrVq5vrrr3cM9+nTx0ydOtUsWbLELFmyxPz73/82fn5+ZtSoUY4+e/fuNb6+vqZTp05m/vz5Zvny5eaDDz4wvXr1MkePHjVnzpwxKSkpRpK5//77zZo1a8yaNWvMrl27jDHGbN261YSEhJiGDRuaWbNmmcWLF5snn3zSeHh4mKSkpMuuY0xMjLn55psLHT9s2DAjyaxcudLRJsmMHDnSMfzQQw8Zf39/M378eLNs2TKzYMEC8/LLL5s33njD0ScxMdH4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877Usps0aaK9e/dq4cKF+vrrr3XnnXeqY8eO+e6BdBVn4P6mwsLC1KlTJ7355ptOvy1fbMOGDTp//rzGjRunFi1aqHbt2jp48GCRl/Pjjz/q9OnTjuG1a9cqMDBQVapUUUZGhtLS0jRixAh16NBB9erV09GjR52mr1u3rjZv3ux0hmjDhg1OfZo0aaKtW7cqNjZWNWvWdPpc/EP376io+1q6evf3ypUrdeutt+ree+9Vo0aNVL16de3cubPI6yVJ9evX1/79+522x8U3ZhfV5dahVq1a8vPz0zfffFPoPBo2bKimTZvqnXfe0Ycffqi+ffs6jcvNzdWKFStcqivvWPn++++Vk5NTaL8aNWrI09PT6ViJiIhQenp6kZdVVo+VomrSpIm2b9+eb741a9aUh4eH4uLi9Ouvvzq9nuVi9957r/bv36/XX39dW7duVWJiomNcXFycUlNTdeTIkb9UZ2Hq1q2r/fv367fffnO0rV+//pLTFGW/FEX9+vW1du1ap7aLhy92ue1Rr149fffdd05tq1evVr169Vyu72IFfe89PDxUu3ZtBQcHKyoq6rLLDg4O1l133aV33nlHc+bM0aeffupYF29v70t+3wpDgPsbmzRpks6fP6+mTZtqzpw5SktL0/bt2/X+++9r27Zt8vT0VI0aNXT+/Hm98cYb2rNnj9577z1NmTKlyMs4e/as7r//fv38889auHChRo4cqYEDBzqeWgsLC9Pbb7+tXbt2aenSpRo8eLDT9D179lRubq769euntLQ0LVq0SK+++qqk//3GM2DAAB05ckT33HOPvv/+e+3Zs0eLFy9W3759r+hLcTUqyr6WdNXu75o1a2rJkiVavXq10tLS9NBDD7kUNiSpY8eOqlOnjnr37q0ff/xRK1eu1LPPPuvSPPJcbh18fX01dOhQDRkyRLNmzdLu3bu1du3afE+RPvDAA3r55ZeVk5Oj7t27O9pjY2OVmJiovn37av78+dq7d6+WL1+ujz/++LK1TZo0Sbm5udq5c6fTsbJhwwadO3dOnp6eCgoK0j/+8Q/l5OToscceU0pKijp06OD0BObllNVjpaief/55zZo1S0lJSdq6davS0tI0Z84cjRgxQpIUHx+vdu3a6fbbb9eSJUscZ2AufDqxfPny6tGjh55++ml17tzZ6TLdPffco4iICN12221atWqV9uzZo08//fSKf2m4WKdOnVSjRg0lJiZq8+bNWrVqleN4LuzMXFH2S1HkHTNjx47Vjh079Oabbzptl4Jcbns8/fTTmjFjhqZMmaKdO3dq/Pjxmjdvnp566imX67uYr6+vEhMTHd/7xx57THfeeafj8vPTTz+tMWPGaM6cOdq+fbuGDRum1NRUPf7445Kk1157TbNnz9a2bdu0Y8cOffLJJ4qIiHA8+R0bG6tvvvlG6enprgVil++aw1Xl4MGDZuDAgaZatWrG29vbBAYGmmbNmplXXnnFcYPx+PHjTWRkpPHz8zM33nijmTVrVoE3QF8s76ba559/3oSFhZnAwEDzwAMPOD05t2TJElOvXj1jt9tNXFycWb58eb4bOletWmXi4uKMj4+Pue6668yHH35oJJlt27Y5+uzYscN0797dlCtXzvj5+Zm6deuaQYMGFXrT6N9RUfa1MVfn/s7IyDC33nqrCQwMNJUqVTIjRowwvXv3znfT9+OPP+403a233moSExMdw9u3bzdt2rQxPj4+pnbt2iYlJaVIDzFcPN+irENOTo4ZPXq0iYmJMd7e3qZq1ar5bprPysoy/v7+jpulL3T69GnzxBNPmMjISOPj42Nq1qxppk2bZowp/CGGPIMHDzZhYWFOx0rVqlVNuXLlHMdKZmamadKkibHZbEaSqVOnjqlevbrljpW8By0upbB9nJKSYlq1amX8/PxMcHCwadasmXn77bcd4zMyMsx9991nwsLCjK+vr2nQoIFZsGCB0zy++eYbI8l8/PHH+ea/b98+c/vtt5vg4GDj7+9vmjZtatatW2eMKdpDDJc7ntPS0kzr1q2Nj4+PqVu3rvniiy+MJJOSklLotrjcfsl7iCHvQRJjjDl69KiRZJYtW+Zomzp1qqlSpYrx8/Mz3bp1M6+++uolH2K43PYwxphJkyaZ6tWrG29vb1O7dm0za9Ysp+kv3o8F1XrxdyNvO0+aNMlERUUZX19f06NHD3PkyBHHNDk5OWbUqFGmcuXKxtvb2zRq1MgsXLjQMf7tt982jRs3NgEBASY4ONh06NDB/PDDD47xn3/+ualZs6bx8vIyMTExl9wGTutT5J5AGfH+++8bb29vc+rUKXeXglLA/i7c/v37jYeHh9m4caO7SzEnTpwwISEhTk8flrYrOVZGjhxp4uPjS66oy3j//fdNWFiYyc7OdlsNeb777jsjyezatcvdpZQZFwflsoSHGFDmzZo1S9WrV1flypX1448/aujQobrzzjuL5SZflD3s78s7d+6cDh06pGHDhqlFixZq0qRJqdewadMmbdu2Tc2aNdPx48f1wgsvSJJuvfXWUquhOI6VRYsWaeLEiSVYZcFOnTqlvXv3Kjk5WQ899JBb/jrHZ599psDAQNWqVUu7du3S448/rtatW6tGjRqlXgtcR4BDmZeenq7nn39e6enpioyM1B133OF4Iz2uPuzvy1u1apUSEhJUu3btv/wk21/x6quvavv27fLx8dF1112nlStXqkKFCqW2/OI4VorrnjJXjR07Vi+++KLatWun4cOHu6WGrKwsDRkyRAcOHFCFChXUsWNHjRs3zi21wHU2Y67geV4AAAC4DU+hAgAAWAwBDgAAwGIIcAAAABZDgAMAALAYAhwAAIDFEOAAAAAshgAHAABgMQQ4AAAAiyHAAQAAWMz/A0EmCH3/9KpzAAAAAElFTkSuQmCC" alt="Output" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h3>Interpretation of results</h3><br>#### The results indicate that 93.3% of students report using recycling as part of their waste disposal tactics. Additionally, 56.7% report using garbage, recycling, and compost, suggesting that more than half of students participate in multiple waste management practices.However, 43.3% of students identified reducing waste as the area requiring the most improvement at school. This suggests that although students report participating in recycling, waste reduction reminds them of an important concern. <br><br><br><br><br><h3>Mathematical calculations</h3><br>#### <br>Percentage = (Number of student divided by Total responses) x 100<br><br>Only garbage: <br><br>(4/60) x 100 ≈ 6.7%<br><br>Garbage and recycling:<br><br>(22/60) x 100 ≈ 36.7% <br><br>Garbage, Recycling, and Compost:<br><br>(34/60) x 100 ≈ 56.7%<br><br><br>Mode - represents the most frequently selected response<br><br>Mode: Garbage, Recycling, and Compost (34 students). <br><br></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h2>Conclusion</h2><br>#### In conclusion, our results mostly support our hypothesis, which claims that if more than 50% of the students regularly recycle, use reusable water bottles, and choose environmentally friendly transportation, the schools' sustainability levels will improve. Our data revealed that 93.3% of students recycle, 89.8% use reusable water bottles, and 58.3% walk or use shared transportation, all exceeding our predicted 50% threshold. These findings suggest that many students already demonstrate environmentally responsible habits that can help reduce waste, conserve resources, and lower pollution.<br><br>#### Patterns and Trends in the Data:<br><br>#### Though these numbers exceed requirements, some aspects of each category spark concerns. Although 93.3% of students reported recycling, 46.7% reported having recycling bins in three or fewer classes, suggesting that recycling facilities are not consistently accessible. Additionally, 43.3% of students identified waste reduction as the school's greatest sustainability concern, indicating that existing recycling habits may not be enough to address overall waste production. This also links recycling bins and waste reduction, because the main solution to waste reduction in a school with many students is having enough recycling bins. Another concern is transportation, because the data showed cars or trucks: 41.7%, walking: 25%, shared transportation (such as carpooling or buses) 33.3%, and cycling: 0%. This shows that a car or truck takes the lead. This is concerning as it suggests most students rely on individual vehicles contributing to greenhouse gas emissions and air pollution. These findings suggest that encouraging walking, cycling, carpooling, and public transportation could further improve the school's environmental sustainability, while building a habit that can lead to a better future. <br></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h2>Proposed solution for the school</h2><br>#### Together, based on our findings, we recommend that our school improves waste management by increasing awareness about proper waste disposal, encouraging students to reduce unnecessary waste, and ensuring that clearly labeled recycling bins are consistently available in all classrooms. Additionally, establishing a school-wide reusable water bottle zone could encourage students to continue making environmentally responsible choices. To improve sustainable transportation, our school could encourage walking and cycling when safe and practical, promote public transportation, and encourage carpooling to reduce reliance on individual vehicles. The school could also provide a few bikes that kids could use and have to return. Our investigation also had many limitations. Our survey only included 60 student responses, meaning the results may not accurately represent the entire student population. Additionally, our survey did not investigate transportation factors such as travel distance and accessibility, which disrupts reasoning. Overall, our findings mostly support our hypothesis. Addressing these concerns and performing our recommendations could help improve our school's sustainability and encourage long-term environmentally responsible habits. <br><br></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h3>External datasets, code, and resources used</h3><br>Bar charts in Python. (n.d.). Plotly. Retrieved December 15, 2026, from https://plotly.com/python/bar-charts/<br>Pie charts in Python. (n.d.). Plotly. Retrieved December 15, 2026, from https://plotly.com/python/pie-charts/<br>Plot types — Matplotlib 3.11.2 documentation. (n.d.). Matplotlib. Retrieved December 15, 2026, from https://matplotlib.org/stable/plot_types/index.html<br>User Guide — pandas 3.1.2 documentation. (n.d.). Pandas. Retrieved December 15, 2026, from https://pandas.pydata.org/docs/user_guide/index.html#user-guide<br></div>
+            </div>
+        </div>
+    </div>
+    <footer class="export-footer">
+        Exported with <a href="https://www.runcell.dev/tool/ipynb-to-html">runcell</a> — convert notebooks to HTML or PDF anytime at runcell.dev.
+    </footer>
+</body>
+</html>
